@@ -1,100 +1,77 @@
 # Luma
 
-**双字幕看视频，接着上次的位置继续。**
+**Windows 本地播放器，支持双字幕对照、单句循环和断点续播。**
 
-Windows 本地播放 · 双字幕 · HDR 色调映射。
+[下载 Windows x64 便携版](https://github.com/lyboxly-Matrix/Luma/releases/tag/v2.1.1) · [更新记录](CHANGELOG.md) · [反馈问题](https://github.com/lyboxly-Matrix/Luma/issues)
 
-[下载 Windows 版本](https://github.com/lyboxly-Matrix/Luma/releases) · [亮点](#项目亮点) · [快速上手](#快速上手) · [使用与开发](#使用与开发) · [反馈问题](https://github.com/lyboxly-Matrix/Luma/issues)
+![Luma 2.1.1 双语字幕与悬浮播放控制栏](ui-overview.png)
 
-![Luma 真实操作界面与功能编号](ui-overview.png)
+## v2.1.1 · WPF 预览版
 
-> 截图来自实际运行的 Windows 发布版；文档、视频和音频均为原创演示素材。编号为介绍标注。
+本版修复了关闭「自定义文字样式」后仍沿用上次颜色的问题。同一条 ASS 字幕中的中文和英文可保留各自的配色与排版。
 
-## 项目亮点
+| Windows x64 下载 | 大小 | 适合 |
+| --- | ---: | --- |
+| [ZIP](https://github.com/lyboxly-Matrix/Luma/releases/download/v2.1.1/Luma-Windows-x64-v2.1.1.zip) | 49.7 MB | 用文件资源管理器直接解压 |
+| [7z](https://github.com/lyboxly-Matrix/Luma/releases/download/v2.1.1/Luma-Windows-x64-v2.1.1.7z) | 34.2 MB | 希望减少下载量 |
 
-| 亮点 | 能帮你做什么 |
+两个压缩包都包含播放内核和源码。可使用 [SHA256SUMS.txt](https://github.com/lyboxly-Matrix/Luma/releases/download/v2.1.1/SHA256SUMS.txt) 核对文件。
+Windows 10 / 11 x64，.NET Framework 4.8。完整解压到可写目录，运行 Luma.exe。请保留 engine 文件夹。程序未签名，无需安装，离线使用。
+
+## 开始播放
+
+拖入视频或按 Ctrl + O。新视频自动播放，再次打开时恢复上次的位置、字幕、音轨和倍速并暂停。看完的视频再次打开从头播放。Esc 依次关闭浮层、退出画中画或全屏、返回首页。首页可以继续最近一次观看，Ctrl + H 打开历史记录。
+
+- 单击播放或暂停，双击和鼠标中键切换全屏，滚轮调音量。
+- 在底部进度条悬停约 0.18 秒查看缩略图，拖动后松开定位。慢盘和部分格式可能只显示时间。
+- 右键打开播放工具。自动下一集默认关闭。开启后按当前目录视频文件名的自然顺序播放，可能包含其他节目。定时退出只关闭 Luma。
+- 设置里的「外观与偏好」可以关闭首页封面、启动时恢复、自动调整窗口、预览、环境光和动态配色。控制栏从视频画面低频采样，生成局部模糊和色彩过渡。控制条隐藏后停止采样。
+- P 进入可拖动、可缩放、置顶的画中画，再次按 P 还原。窗口较窄时部分按钮会收起。
+
+## 双字幕与学习
+
+![独立调整字幕和时间偏移](ui-subtitles.png)
+
+按 S 选择主副字幕。带有中英语言标记的新片默认尝试配对，已有记录优先。可在「外观与偏好」中关闭。选择主字幕或副字幕后点击载入，也可拖入外挂字幕。两轨可以分别校准时间，点击时间数字复位。
+
+关闭「自定义文字样式」时，播放器保留字幕文件自带的颜色、字体和排版，无配色的普通文字字幕默认白色。已保存的自定义颜色只在开启后使用。打开「自定义文字样式」后，在主副字幕标签中分别选择字体、颜色、描边、位置和字号。还可以拖动正在显示的文字，滚轮调字号，双击复制。控制条出现时字幕自动避让。复杂 ASS 排版、卡拉 OK 效果等推荐关闭自定义样式，使用 mpv 原生显示。图片字幕依赖原生显示，不能按文字编辑。
+
+按 L 查看主字幕，点击句子跳转。V 循环当前主字幕，再按一次取消。可开启隐藏主字幕，按住 Alt 暂时显示。列表只展示 mpv 已提供的文字，内嵌字幕会受预读范围和文件格式限制。
+
+| 操作 | 快捷键 |
 | --- | --- |
-| **双字幕对照** | 主、副字幕分别调整位置和字号，适合对照观看与语言学习。 |
-| **适应屏幕的色彩输出** | 通过 mpv 处理 HDR；SDR 屏幕可使用 BT.2390 色调映射。 |
-| **记住观看习惯** | 记录视频进度、字幕选择、音量和外观，下次打开恢复到上次位置并暂停。 |
+| 打开 / 历史 / 快捷键 | Ctrl + O / Ctrl + H / ? |
+| 播放或暂停 / 播放中临时加速 | 轻按 / 长按空格 |
+| 快退 / 快进 10 秒 | 左 / 右方向键 |
+| 调音量 / 静音 | 上下方向键 / M |
+| 全屏 / 画中画 | F 或 Enter / P |
+| 倍速减 / 加 | [ / ] |
+| 逐帧后退 / 前进 | 逗号 / 句号 |
+| 切换同目录视频 | Page Up / Page Down 或鼠标侧键 |
+| 区间循环 | 依次按 B 标记 A、标记 B、取消 |
+| 主副字幕 / 交换 | S / Tab |
+| 学习模式 / 重听 / 单句循环 | L / R / V |
+| 上一句 / 下一句 | Ctrl + 左右方向键 |
+| 复制当前双语文字 | Ctrl + C |
+| 复制视频画面 | Ctrl + Shift + C |
 
-## 跟着界面认识功能
+截图使用 mpv 输出，不含 WPF 控件与自绘字幕。截图操作短暂生成临时 PNG，复制后尝试删除。缩略图只在内存缓存，最多 30 帧，空闲约 14 秒后退出预览进程。
 
-### ① 主副字幕一起看，位置互不干扰
+## 兼容性与隐私
 
-上图为真实播放界面：顶部英文副字幕、底部中文主字幕同时显示。演示视频为普通 SDR 内容；这张截图用于展示双字幕布局，不代表 HDR 显示效果。
+默认自动匹配色彩。普通显示器可选 SDR · BT.2390。HDR10 输出需兼容的显示器和已开启的 Windows HDR。已验证 10 位 HEVC 硬解与 BT.2020 PQ 到 SDR 映射，未在真实 HDR 屏幕上验证亮度和色准。不同 DPI 多屏切换尚未实机验证。
 
-### ② 在「字幕」里调整两套字幕
+配置和观看记录保存在同目录 luma-settings.json。需要迁移时，先关闭两版播放器，复制旧版配置到新目录并保留原件。记录包含文件路径，分享软件时请排除个人记录。历史记录可在程序内清除。
 
-![Luma 的主副字幕选择、位置、字号与共用字体设置](ui-subtitles.jpg)
+## 构建和验证
 
-点击底部「字幕」打开「画面与字幕」。分别选择主字幕和副字幕，并单独调整垂直位置与字号；字体和颜色共用。图中实际选择了中文主字幕和英文副字幕。图片字幕无法改变字体和颜色。
+当前版本以 C#、WPF 和 mpv 实现，使用 [GPL-2.0-or-later](LICENSE) 许可。旧版 WinForms 实现见 [v1.0.1](https://github.com/lyboxly-Matrix/Luma/tree/v1.0.1)。内核来源见 [第三方说明](THIRD_PARTY_NOTICES.md)。engine/frames.lua 用于采样和预览，不依赖外部 Lua 安装。
 
-### ③ 播放控制与画面设置各就其位
-
-底部提供进度、前后跳转 10 秒、播放 / 暂停和音量；左下角选择 HDR 模式，顶部「HDR 设置」打开相关配置。程序会记住进度与字幕选择，重新打开视频后恢复位置并暂停。
-
-## 快速上手
-
-从 Releases 下载并解压运行包 → 放到可写目录 → 双击 `Luma.exe` → 拖入视频。
-
-适用于 Windows 10/11 x64，使用系统 .NET Framework 4.x。首次启动会在同目录释放 `.luma-runtime` 内核缓存。
-
-## 使用与开发
-
-Windows 本地视频播放器，使用 C# WinForms 和 mpv，支持双字幕、HDR 色调映射与播放进度恢复。
-
-## 使用
-
-从 [Releases](https://github.com/lyboxly-Matrix/Luma/releases) 下载并解压运行包，双击 `Luma.exe`。适用于 Windows 10/11 x64，使用系统 .NET Framework 4.x，不需要安装 Node.js 或额外解码器。
-
-首次启动会在程序同目录释放 `.luma-runtime` 内核缓存，之后可离线使用。请放在可写目录。
-
-- Ctrl+O、打开视频按钮、拖放文件或命令行路径：打开视频。
-- 空格：播放 / 暂停；左右键：前后跳转 10 秒；上下键：调节音量。
-- 回车、F、双击画面：切换全屏；Esc：退出全屏，焦点在全屏悬浮控制条时同样生效。
-- 窗口模式下，按住播放画面任意位置或标题区域并拖动即可移动窗口（左键）；支持显示缩放。双击播放画面仍可切换全屏；右下角可调整大小。
-- 全屏悬浮控制条闲置约 2.5 秒后隐藏，移动鼠标重新显示。
-
-## 功能
-
-- 根据视频显示比例和屏幕工作区自动适配窗口。
-- 记住上次视频、每个视频的播放位置及主副字幕选择，重新打开后恢复位置并暂停。
-- 播放进度每 5 秒保存，暂停或退出时也保存。
-- 双字幕分别调整位置与字号，共用字体与颜色；图片字幕不能更改字体和颜色。
-- 亮度、HDR 模式、音量、静音、字幕样式和全屏状态保存在同目录 `luma-settings.json`。
-- 深蓝界面、青紫进度条和统一的深色菜单。
-
-迁移时请带上 `luma-settings.json`。视频移动后需重新打开。此文件包含本地视频路径及观看记录，不应上传到公开仓库。
-
-## HDR 与音频
-
-推荐保留 HDR 自动适配。HDR 视频可以在 SDR 屏幕上通过 BT.2390 色调映射观看；真实 HDR 输出需要屏幕和 Windows HDR 支持。强制 HDR10 不会让 SDR 显示器具备 HDR 能力。
-
-Dolby Vision 色彩由 mpv/libplacebo 处理，并按设备输出 HDR10 或 SDR，不是电视端原生 Dolby Vision 信号输出。音频由 WASAPI 解码输出，未配置 Atmos 位流直通。真实 HDR 屏幕的高亮输出尚未验证。
-
-## 构建
-
-需要 Windows x64、系统 .NET Framework 4.x 的 C# 编译器，以及首次下载内核时使用的 Node.js（支持内置 fetch，18 或以上版本）和网络连接。
-
-在项目根目录运行：
+从 Git 仓库构建时，请先运行第一条命令获取并校验锁定版本的 mpv。可用 -Archive 参数指定已下载的原版 7z 归档。若系统 tar.exe 无法读取 7z，也可从本版便携包复制 engine/mpv.exe。发布包已经包含内核，只需执行第二条命令。编译前请退出播放器。
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\源码\build.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\get-mpv.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\build.ps1
 ```
 
-脚本优先使用 `.luma-runtime/engine-20261015/mpv.exe`。没有缓存时，下载锁定版本内核、校验归档 SHA-256，并下载 7-Zip 独立解压工具。编译后的单文件程序输出为根目录 `Luma.exe`。构建前请退出播放器。
-
-主要源码：`源码/Player.cs`；构建脚本：`源码/build.ps1`。程序未做代码签名。
-
-## 许可与内核来源
-
-Luma 源码采用 **GPL-2.0-or-later**，完整文本见 [GPL-2.0.txt](GPL-2.0.txt)。mpv 的版权与许可说明见 [mpv-Copyright](mpv-Copyright)，第三方来源见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-
-mpv Windows 构建：20261015，commit `492bae0768`。归档 SHA-256：
-
-```text
-f9becefe40e2a29d2ce5f3ab231ff094f9cf3e4038ff014cfe4a0c09ad90e79e
-```
-
-
+源码仓库不包含 mpv.exe。构建使用系统 csc.exe，不依赖 NuGet 或 Node.js。可加 -RefreshArt 重新生成图标和背景，-TestBuild 编译独立测试程序 LumaTest.exe。测试程序应从独立的空测试目录启动，使用自备样片。参数依次为带有中文和英文两轨贯穿全程的 20 秒视频、外挂 SRT、带音轨的 10 位 HDR10 片段和同目录有 Episode 10.mkv 的 Episode 2.mkv。测试截图与 test-settings.json 留在测试工作目录。
